@@ -1,0 +1,476 @@
+{
+  "users": [
+    {
+      "id": "demo-user-1",
+      "full_name": "Alex Mercer",
+      "email": "demo@securecode.ai",
+      "password_hash": "demo1234",
+      "organization": "Cyber Sentinels Demo Org",
+      "role": "Lead Security Engineer",
+      "created_at": "2026-12-21T14:02:35.858569+00:00"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-8f6b7123",
+      "name": "proj-76188410",
+      "filename": "proj-76188410.zip",
+      "size_bytes": 332,
+      "file_count": 2,
+      "files_scanned": 2,
+      "status": "scanned",
+      "uploaded_at": "2026-12-22T07:41:59.468398+00:00",
+      "scanned_at": "2026-12-22T07:42:58.283922+00:00",
+      "findings_count": 0,
+      "critical_count": 0,
+      "resolved_count": 0,
+      "security_score": 100,
+      "detector_used": "rule-engine"
+    },
+    {
+      "id": "proj-340ce28f",
+      "name": "chandana certificates zip file (1)",
+      "filename": "chandana certificates zip file (1).zip",
+      "size_bytes": 8431268,
+      "file_count": 12,
+      "files_scanned": 0,
+      "status": "scanned",
+      "uploaded_at": "2026-12-22T06:59:23.923732+00:00",
+      "scanned_at": "2026-12-22T06:59:52.522377+00:00",
+      "findings_count": 0,
+      "critical_count": 0,
+      "resolved_count": 0,
+      "security_score": 100,
+      "detector_used": "rule-engine"
+    },
+    {
+      "id": "proj-76188410",
+      "name": "dummy-app",
+      "filename": "dummy-app.zip",
+      "size_bytes": 332,
+      "file_count": 2,
+      "files_scanned": 2,
+      "status": "scanned",
+      "uploaded_at": "2026-12-21T14:03:18.535959+00:00",
+      "scanned_at": "2026-12-22T07:00:02.715175+00:00",
+      "findings_count": 0,
+      "critical_count": 0,
+      "resolved_count": 0,
+      "security_score": 100,
+      "detector_used": "rule-engine"
+    }
+  ],
+  "findings": [],
+  "risk_analyses": {
+    "proj-76188410": {
+      "project_id": "proj-76188410",
+      "overall_risk_score": 0,
+      "security_score": 100,
+      "risk_level": "Low",
+      "severity_counts": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0
+      },
+      "ai_powered": false,
+      "ai_provider": "Rule-Based Risk Engine",
+      "executive_summary": "No exposed secrets or hardcoded credentials were detected in 'dummy-app'. The project currently maintains a clean credential hygiene posture.",
+      "finding_explanations": [],
+      "recommendations": [
+        "Maintain pre-commit secret scanning hooks in developer environments.",
+        "Ensure .env and private key patterns remain listed in .gitignore.",
+        "Continue periodic dependency and credential audits before releases."
+      ],
+      "analyzed_at": "2026-12-22T07:00:02.655941+00:00"
+    },
+    "proj-340ce28f": {
+      "project_id": "proj-340ce28f",
+      "overall_risk_score": 0,
+      "security_score": 100,
+      "risk_level": "Low",
+      "severity_counts": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0
+      },
+      "ai_powered": false,
+      "ai_provider": "Rule-Based Risk Engine",
+      "executive_summary": "No exposed secrets or hardcoded credentials were detected in 'chandana certificates zip file (1)'. The project currently maintains a clean credential hygiene posture.",
+      "finding_explanations": [],
+      "recommendations": [
+        "Maintain pre-commit secret scanning hooks in developer environments.",
+        "Ensure .env and private key patterns remain listed in .gitignore.",
+        "Continue periodic dependency and credential audits before releases."
+      ],
+      "analyzed_at": "2026-12-22T06:59:52.450451+00:00"
+    },
+    "proj-8f6b7123": {
+      "project_id": "proj-8f6b7123",
+      "overall_risk_score": 0,
+      "security_score": 100,
+      "risk_level": "Low",
+      "severity_counts": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0
+      },
+      "ai_powered": false,
+      "ai_provider": "Rule-Based Risk Engine",
+      "executive_summary": "No exposed secrets or hardcoded credentials were detected in 'proj-76188410'. The project currently maintains a clean credential hygiene posture.",
+      "finding_explanations": [],
+      "recommendations": [
+        "Maintain pre-commit secret scanning hooks in developer environments.",
+        "Ensure .env and private key patterns remain listed in .gitignore.",
+        "Continue periodic dependency and credential audits before releases."
+      ],
+      "analyzed_at": "2026-12-22T07:42:58.175007+00:00"
+    }
+  },
+  "fixes": [],
+  "verifications": {},
+  "agents": [
+    {
+      "id": "scanner-agent",
+      "name": "Scanner Agent",
+      "role": "Secret & Credential Discovery",
+      "status": "completed",
+      "task_description": "Completed scan of 2 files using rule-engine. Found 2 potential secret(s).",
+      "progress": 100,
+      "completed_tasks": [
+        "Scanned button-test: 2 finding(s) in 2 files",
+        "Scanned proj-76188410: 0 finding(s) in 2 files",
+        "Scanned dummy-app: 0 finding(s) in 2 files",
+        "Scanned dummy-app: 0 finding(s) in 2 files",
+        "Scanned chandana certificates zip file (1): 0 finding(s) in 0 files",
+        "Scanned chandana certificates zip file (1): 0 finding(s) in 0 files",
+        "Scanned chandana certificates zip file (1): 0 finding(s) in 0 files",
+        "Scanned chandana certificates zip file (1): 0 finding(s) in 0 files",
+        "Scanned chandana certificates zip file (1): 0 finding(s) in 0 files",
+        "Scanned dummy-app: 2 finding(s) in 2 files"
+      ],
+      "last_updated": "2026-12-22T07:50:19.066852+00:00"
+    },
+    {
+      "id": "risk-agent",
+      "name": "Risk Analysis Agent",
+      "role": "Severity Classification & Impact Scoring",
+      "status": "completed",
+      "task_description": "Risk assessment complete (Rule-Based Risk Engine). Security Score: 50/100.",
+      "progress": 100,
+      "completed_tasks": [
+        "Analyzed button-test: Risk High (Score 50/100)",
+        "Analyzed proj-76188410: Risk Low (Score 100/100)",
+        "Analyzed dummy-app: Risk Low (Score 100/100)",
+        "Analyzed dummy-app: Risk Low (Score 100/100)",
+        "Analyzed chandana certificates zip file (1): Risk Low (Score 100/100)",
+        "Analyzed chandana certificates zip file (1): Risk Low (Score 100/100)",
+        "Analyzed chandana certificates zip file (1): Risk Low (Score 100/100)",
+        "Analyzed chandana certificates zip file (1): Risk Low (Score 100/100)",
+        "Analyzed chandana certificates zip file (1): Risk Low (Score 100/100)",
+        "Analyzed dummy-app: Risk High (Score 50/100)"
+      ],
+      "last_updated": "2026-12-22T07:50:19.114373+00:00"
+    },
+    {
+      "id": "fix-agent",
+      "name": "Fix Suggestion Agent",
+      "role": "Remediation & Safe Refactoring",
+      "status": "completed",
+      "task_description": "Applied approved fix for config.py (backup created).",
+      "progress": 100,
+      "completed_tasks": [
+        "Generated 2 remediation proposal(s) for button-test",
+        "Verified proj-76188410 requires no secret patches",
+        "Verified dummy-app requires no secret patches",
+        "Verified dummy-app requires no secret patches",
+        "Verified chandana certificates zip file (1) requires no secret patches",
+        "Verified chandana certificates zip file (1) requires no secret patches",
+        "Verified chandana certificates zip file (1) requires no secret patches",
+        "Verified chandana certificates zip file (1) requires no secret patches",
+        "Verified chandana certificates zip file (1) requires no secret patches",
+        "Generated 2 remediation proposal(s) for dummy-app"
+      ],
+      "last_updated": "2026-12-22T07:55:10.229894+00:00"
+    },
+    {
+      "id": "verification-agent",
+      "name": "Verification Agent",
+      "role": "Post-Fix Rescan & Compliance Check",
+      "status": "completed",
+      "task_description": "Verification complete: 1 resolved, 1 remaining. Final Score: 75/100.",
+      "progress": 100,
+      "completed_tasks": [
+        "Verified button-test: 1/2 resolved",
+        "Confirmed proj-76188410 clean (100/100)",
+        "Confirmed dummy-app clean (100/100)",
+        "Confirmed dummy-app clean (100/100)",
+        "Confirmed chandana certificates zip file (1) clean (100/100)",
+        "Confirmed chandana certificates zip file (1) clean (100/100)",
+        "Confirmed chandana certificates zip file (1) clean (100/100)",
+        "Confirmed chandana certificates zip file (1) clean (100/100)",
+        "Confirmed chandana certificates zip file (1) clean (100/100)",
+        "Verified dummy-app: 1/2 resolved"
+      ],
+      "last_updated": "2026-12-22T07:55:54.023887+00:00"
+    }
+  ],
+  "agent_logs": [
+    {
+      "agent_id": "verification-agent",
+      "message": "Verification Agent finished button-test: partially_resolved (75/100)",
+      "timestamp": "2026-12-22T07:55:54.023928+00:00"
+    },
+    {
+      "agent_id": "verification-agent",
+      "message": "Verification Agent rescanning button-test",
+      "timestamp": "2026-12-22T07:55:53.969187+00:00"
+    },
+    {
+      "agent_id": "fix-agent",
+      "message": "Fix Suggestion Agent generated 2 fix(es); awaiting user approval",
+      "timestamp": "2026-12-22T07:50:19.164617+00:00"
+    },
+    {
+      "agent_id": "fix-agent",
+      "message": "Fix Suggestion Agent preparing remediation patches for button-test",
+      "timestamp": "2026-12-22T07:50:19.138609+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent scored button-test at 50/100",
+      "timestamp": "2026-12-22T07:50:19.114407+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent evaluating button-test",
+      "timestamp": "2026-12-22T07:50:19.087947+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent found 2 issue(s) in button-test",
+      "timestamp": "2026-12-22T07:50:19.066894+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent started scanning button-test",
+      "timestamp": "2026-12-22T07:50:19.030932+00:00"
+    },
+    {
+      "agent_id": "fix-agent",
+      "message": "Fix Suggestion Agent preparing remediation patches for proj-76188410",
+      "timestamp": "2026-12-22T07:42:58.215170+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent scored proj-76188410 at 100/100",
+      "timestamp": "2026-12-22T07:42:58.192078+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent evaluating proj-76188410",
+      "timestamp": "2026-12-22T07:42:58.171603+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent found 0 issue(s) in proj-76188410",
+      "timestamp": "2026-12-22T07:42:58.142692+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent started scanning proj-76188410",
+      "timestamp": "2026-12-22T07:42:58.087292+00:00"
+    },
+    {
+      "agent_id": "fix-agent",
+      "message": "Fix Suggestion Agent preparing remediation patches for dummy-app",
+      "timestamp": "2026-12-22T07:00:02.678593+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent scored dummy-app at 100/100",
+      "timestamp": "2026-12-22T07:00:02.664928+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent evaluating dummy-app",
+      "timestamp": "2026-12-22T07:00:02.653559+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent found 0 issue(s) in dummy-app",
+      "timestamp": "2026-12-22T07:00:02.641633+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent started scanning dummy-app",
+      "timestamp": "2026-12-22T07:00:02.612474+00:00"
+    },
+    {
+      "agent_id": "fix-agent",
+      "message": "Fix Suggestion Agent preparing remediation patches for dummy-app",
+      "timestamp": "2026-12-22T07:00:01.686476+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent scored dummy-app at 100/100",
+      "timestamp": "2026-12-22T07:00:01.675860+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent evaluating dummy-app",
+      "timestamp": "2026-12-22T07:00:01.662412+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent found 0 issue(s) in dummy-app",
+      "timestamp": "2026-12-22T07:00:01.649036+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent started scanning dummy-app",
+      "timestamp": "2026-12-22T07:00:01.621605+00:00"
+    },
+    {
+      "agent_id": "fix-agent",
+      "message": "Fix Suggestion Agent preparing remediation patches for chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:52.477142+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent scored chandana certificates zip file (1) at 100/100",
+      "timestamp": "2026-12-22T06:59:52.463170+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent evaluating chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:52.449179+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent found 0 issue(s) in chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:52.434898+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent started scanning chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:52.407809+00:00"
+    },
+    {
+      "agent_id": "fix-agent",
+      "message": "Fix Suggestion Agent preparing remediation patches for chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:51.479096+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent scored chandana certificates zip file (1) at 100/100",
+      "timestamp": "2026-12-22T06:59:51.464639+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent evaluating chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:51.452688+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent found 0 issue(s) in chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:51.442548+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent started scanning chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:51.416724+00:00"
+    },
+    {
+      "agent_id": "fix-agent",
+      "message": "Fix Suggestion Agent preparing remediation patches for chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:50.431982+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent scored chandana certificates zip file (1) at 100/100",
+      "timestamp": "2026-12-22T06:59:50.419475+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent evaluating chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:50.406833+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent found 0 issue(s) in chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:50.394391+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent started scanning chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:50.363981+00:00"
+    },
+    {
+      "agent_id": "fix-agent",
+      "message": "Fix Suggestion Agent preparing remediation patches for chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:33.959026+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent scored chandana certificates zip file (1) at 100/100",
+      "timestamp": "2026-12-22T06:59:33.945764+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent evaluating chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:33.932618+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent found 0 issue(s) in chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:33.918828+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent started scanning chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:33.883717+00:00"
+    },
+    {
+      "agent_id": "fix-agent",
+      "message": "Fix Suggestion Agent preparing remediation patches for chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:26.821885+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent scored chandana certificates zip file (1) at 100/100",
+      "timestamp": "2026-12-22T06:59:26.812111+00:00"
+    },
+    {
+      "agent_id": "risk-agent",
+      "message": "Risk Analysis Agent evaluating chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:26.798090+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent found 0 issue(s) in chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:26.783962+00:00"
+    },
+    {
+      "agent_id": "scanner-agent",
+      "message": "Scanner Agent started scanning chandana certificates zip file (1)",
+      "timestamp": "2026-12-22T06:59:26.765174+00:00"
+    },
+    {
+      "agent_id": "verification-agent",
+      "message": "Verification Agent finished dummy-app: partially_resolved (75/100)",
+      "timestamp": "2026-12-22T06:46:23.891911+00:00"
+    },
+    {
+      "agent_id": "verification-agent",
+      "message": "Verification Agent rescanning dummy-app",
+      "timestamp": "2026-12-22T06:46:23.833170+00:00"
+    }
+  ],
+  "settings": {
+    "theme": "dark-cyber",
+    "auto_analyze": true
+  }
+}
