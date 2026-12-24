@@ -4,7 +4,7 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from ..agents.orchestrator import run_scan_pipeline
 from ..config import BACKUPS_DIR, EXTRACTED_DIR, UPLOADS_DIR
 from ..database import store, utc_now_iso
-from ..services.zip_service import save_and_extract_zip
+from ..services.zip_service import save_and_extract_zip, save_project_file
 
 router = APIRouter(prefix="/api/projects", tags=["Projects"])
 
@@ -28,7 +28,10 @@ async def upload_project(
         )
 
     project_id = f"proj-{uuid.uuid4().hex[:8]}"
-    extract_dir, archive_size, file_count = await save_and_extract_zip(file, project_id)
+    if (file.filename or "").lower().endswith(".zip"):
+        _, archive_size, file_count = await save_and_extract_zip(file, project_id)
+    else:
+        _, archive_size, file_count = await save_project_file(file, project_id)
 
     project_record = {
         "id": project_id,
@@ -92,7 +95,12 @@ def delete_project(project_id: str):
         data["verifications"].pop(project_id, None)
 
     store.update(_remove)
-    for path in [UPLOADS_DIR / f"{project_id}.zip", EXTRACTED_DIR / project_id, BACKUPS_DIR / project_id]:
+    for path in [
+        UPLOADS_DIR / f"{project_id}.zip",
+        UPLOADS_DIR / f"{project_id}.upload",
+        EXTRACTED_DIR / project_id,
+        BACKUPS_DIR / project_id,
+    ]:
         if path.is_file():
             path.unlink(missing_ok=True)
         elif path.is_dir():

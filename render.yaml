@@ -25,6 +25,9 @@ services:
     rootDir: frontend
     buildCommand: npm install && node node_modules/vite/bin/vite.js build
     staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://securecode-ai-backend-yq4s.onrender.com
     routes:
       - type: rewrite
         source: /*

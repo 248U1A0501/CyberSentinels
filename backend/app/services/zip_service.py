@@ -1,4 +1,3 @@
-import os
 import shutil
 import zipfile
 from pathlib import Path
@@ -99,3 +98,29 @@ async def save_and_extract_zip(file: UploadFile, project_id: str) -> Tuple[Path,
         if extract_root.exists():
             shutil.rmtree(extract_root, ignore_errors=True)
         raise HTTPException(status_code=500, detail=f"Failed to extract archive: {str(exc)}")
+
+
+async def save_project_file(file: UploadFile, project_id: str) -> Tuple[Path, int, int]:
+    """Save a non-ZIP project file into the extracted project directory."""
+    content = await file.read()
+    archive_size = len(content)
+    if archive_size == 0:
+        raise HTTPException(status_code=400, detail="Uploaded project file is empty.")
+    if archive_size > MAX_ZIP_SIZE_BYTES:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Project file exceeds maximum allowed size of {MAX_ZIP_SIZE_BYTES // (1024 * 1024)} MB.",
+        )
+
+    upload_path = UPLOADS_DIR / f"{project_id}.upload"
+    upload_path.write_bytes(content)
+
+    extract_root = EXTRACTED_DIR / project_id
+    if extract_root.exists():
+        shutil.rmtree(extract_root)
+    extract_root.mkdir(parents=True, exist_ok=True)
+
+    safe_filename = Path(file.filename or "project-file").name
+    target_path = extract_root / safe_filename
+    target_path.write_bytes(content)
+    return extract_root, archive_size, 1

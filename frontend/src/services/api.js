@@ -9,6 +9,30 @@ import {
 } from '../data/mockData';
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
+const BACKEND_URL = (
+  import.meta.env.VITE_API_BASE_URL || 'https://securecode-ai-backend-yq4s.onrender.com'
+).replace(/\/$/, '');
+
+const backendRequest = async (path, options = {}) => {
+  const response = await fetch(`${BACKEND_URL}${path}`, options);
+  const contentType = response.headers.get('content-type') || '';
+  const payload = contentType.includes('application/json')
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message = typeof payload === 'object' ? payload.detail : payload;
+    throw new Error(message || `Backend request failed (${response.status})`);
+  }
+  return payload;
+};
+
+const backendJson = (path, options = {}) => {
+  const headers = options.body instanceof FormData
+    ? options.headers
+    : { 'Content-Type': 'application/json', ...options.headers };
+  return backendRequest(path, { ...options, headers });
+};
 
 const projectRows = projects.map((project, index) => ({
   id: project.id,
@@ -90,7 +114,7 @@ const makeFixes = (id) => getFindings(id).map((f, index) => ({
   applied_at: fixStatuses[`fix-${f.id}`] === 'approved' ? 'Demo simulated application' : null,
 }));
 
-export const api = {
+const demoApi = {
   baseUrl: 'local-demo',
 
   login: async ({ email }) => {
@@ -250,6 +274,90 @@ export const api = {
     URL.revokeObjectURL(url);
   },
 };
+
+const backendApi = {
+  baseUrl: BACKEND_URL,
+
+  login: ({ email, password, remember_me }) =>
+    backendJson('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password, remember_me }),
+    }),
+  signup: (payload) =>
+    backendJson('/api/auth/signup', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  forgotPassword: (email) =>
+    backendJson('/api/auth/forgot-password', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    }),
+
+  getHealth: () => backendJson('/api/health'),
+  getDashboard: () => backendJson('/api/dashboard'),
+  getAgentsActivity: () => backendJson('/api/agents/activity'),
+  getSettings: () => backendJson('/api/settings'),
+  updateSettings: (payload) =>
+    backendJson('/api/settings', {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }),
+
+  listProjects: () => backendJson('/api/projects'),
+  uploadProject: async (file, authorized, onProgress) => {
+    const form = new FormData();
+    form.append('file', file);
+    form.append('authorized', String(authorized));
+    onProgress?.(15);
+    const response = await backendJson('/api/projects/upload', {
+      method: 'POST',
+      body: form,
+    });
+    onProgress?.(100);
+    return response;
+  },
+  scanProject: (projectId) =>
+    backendJson(`/api/projects/${projectId}/scan`, { method: 'POST' }),
+  deleteProject: (projectId) =>
+    backendJson(`/api/projects/${projectId}`, { method: 'DELETE' }),
+
+  getFindings: (projectId) =>
+    backendJson(`/api/projects/${projectId}/findings`),
+  getRiskAnalysis: (projectId, refresh = false) =>
+    backendJson(`/api/projects/${projectId}/risk-analysis${refresh ? '?refresh=true' : ''}`),
+  getFixes: (projectId) =>
+    backendJson(`/api/projects/${projectId}/fixes`),
+  approveFix: (projectId, fixId) =>
+    backendJson(`/api/projects/${projectId}/fixes/${fixId}/approve`, { method: 'POST' }),
+  rejectFix: (projectId, fixId) =>
+    backendJson(`/api/projects/${projectId}/fixes/${fixId}/reject`, { method: 'POST' }),
+
+  getVerification: (projectId) =>
+    backendJson(`/api/projects/${projectId}/verification`),
+  verifyProject: (projectId) =>
+    backendJson(`/api/projects/${projectId}/verify`, { method: 'POST' }),
+
+  downloadReport: async (projectId, format) => {
+    const response = await fetch(
+      `${BACKEND_URL}/api/projects/${projectId}/report/${format}`
+    );
+    if (!response.ok) {
+      throw new Error(`Report download failed (${response.status})`);
+    }
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `securecode-report-${projectId}.${format}`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  },
+};
+
+export const api = backendApi;
 
 export const mockGuardianAnswer = (question) => {
   const lower = question.toLowerCase();
