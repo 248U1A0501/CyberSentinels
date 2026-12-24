@@ -27,12 +27,8 @@ export default function UploadPage({ onProjectUploaded, onNavigate }) {
     setSuccess('');
     setUploadedProject(null);
     if (!selected) return;
-    if (!selected.name.toLowerCase().endsWith('.zip')) {
-      setError('Invalid file type. Please select a .zip project archive.');
-      return;
-    }
     if (selected.size > 25 * 1024 * 1024) {
-      setError('Archive exceeds the 25 MB upload limit.');
+      setError('Project file exceeds the 25 MB upload limit.');
       return;
     }
     setFile(selected);
@@ -40,7 +36,7 @@ export default function UploadPage({ onProjectUploaded, onNavigate }) {
 
   const handleUpload = async () => {
     if (!file) {
-      setError('Please select a ZIP file first.');
+      setError('Please select a project file first.');
       return;
     }
     if (!authorized) {
@@ -57,7 +53,7 @@ export default function UploadPage({ onProjectUploaded, onNavigate }) {
       const res = await api.uploadProject(file, authorized, setProgress);
       setUploadedProject(res.project);
       onProjectUploaded(res.project);
-      setSuccess(`Uploaded "${res.project.filename}" (${res.project.file_count} files safely extracted).`);
+      setSuccess(`Uploaded "${res.project.filename}" successfully.`);
     } catch (err) {
       setError(err.message || 'Upload failed.');
     } finally {
@@ -86,9 +82,9 @@ export default function UploadPage({ onProjectUploaded, onNavigate }) {
     <div>
       <div className="topbar">
         <div>
-          <h1 className="page-title">Upload Project Archive</h1>
+          <h1 className="page-title">Upload Project File</h1>
           <p className="page-subtitle">
-            Safe ZIP extraction with zip-slip protection, file limits, and zero code execution
+            Upload any project file for safe, simulated security analysis
           </p>
         </div>
       </div>
@@ -119,16 +115,16 @@ export default function UploadPage({ onProjectUploaded, onNavigate }) {
           <input
             ref={inputRef}
             type="file"
-            accept=".zip"
+            accept="*"
             style={{ display: 'none' }}
             onChange={(e) => validateAndSetFile(e.target.files?.[0])}
           />
           <UploadCloud size={44} color="#00E5FF" style={{ marginBottom: 12 }} />
           <div style={{ fontSize: 16, fontWeight: 700 }}>
-            Drag & drop your project <span style={{ color: '#00E5FF' }}>.zip</span> archive here
+            Drag & drop any project file here
           </div>
           <p style={{ color: '#94A3B8', fontSize: 13, marginTop: 6 }}>
-            Or click to browse from your computer (Max 25 MB, 1,500 files)
+            Or click to browse from your computer (Max 25 MB)
           </p>
         </div>
 
@@ -153,14 +149,14 @@ export default function UploadPage({ onProjectUploaded, onNavigate }) {
                 <div style={{ fontSize: 12, color: '#94A3B8' }}>{formatBytes(file.size)}</div>
               </div>
             </div>
-            <span className="badge badge-low">Validated ZIP</span>
+            <span className="badge badge-low">Validated File</span>
           </div>
         )}
 
         {uploading && (
           <div style={{ marginTop: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, marginBottom: 6 }}>
-              <span>Uploading & safely extracting...</span>
+              <span>Uploading project file...</span>
               <span>{progress}%</span>
             </div>
             <div className="progress-track">
