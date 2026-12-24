@@ -20,7 +20,7 @@ services:
         value: securecode_ai
 
   - type: web
-    name: securecode-ai-frontend
+    name: securecode-ai
     runtime: static
     rootDir: frontend
     buildCommand: npm install && node node_modules/vite/bin/vite.js build
